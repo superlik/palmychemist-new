@@ -35,7 +35,7 @@ const faqs = [
 
 <Layout
   title="FAQ — Palmy Chemist"
-  description="Frequently asked questions about our pharmacy services in Palmerston North &amp; Foxton."
+  description="Frequently asked questions about our pharmacy services in Palmerston North & Foxton."
 >
   <section class="page-hero">
     <div class="container">
@@ -48,7 +48,7 @@ const faqs = [
   </section>
 
   <section class="section">
-    <div class="container narrow">
+    <div class="container">
       <div class="faq-list">
         {
           faqs.map((faq) => (
@@ -61,19 +61,19 @@ const faqs = [
       </div>
 
       <div class="after-hours">
-        <h2>After Hours &amp; Emergencies</h2>
-        <div class="after-grid">
-          <div class="after-card">
+        <h2 class="section-title">After Hours &amp; Emergencies</h2>
+        <div class="emergency-grid">
+          <div class="emergency-card">
             <strong>City Health</strong>
             <p>Open to 7pm weekdays, weekends 10am–5pm</p>
             <a href="tel:063567123">06 356 7123</a>
           </div>
-          <div class="after-card">
+          <div class="emergency-card">
             <strong>Healthline 24/7</strong>
             <p>Free health advice line, any time</p>
             <a href="tel:0800611116">0800 611 116</a>
           </div>
-          <div class="after-card emergency">
+          <div class="emergency-card emergency">
             <strong>Emergency</strong>
             <p>For life-threatening emergencies</p>
             <a href="tel:111">111</a>
@@ -81,180 +81,11 @@ const faqs = [
         </div>
       </div>
 
-      <div class="cta-box">
+      <div class="cta-band" style="margin-top: 3rem;">
         <h2>Still have questions?</h2>
         <p>Contact your local pharmacy directly — we're happy to help.</p>
-        <a href="/contact/" class="btn btn-primary">Get in Touch</a>
+        <a href="/contact/" class="btn">Get in Touch</a>
       </div>
     </div>
   </section>
 </Layout>
-
-<style>
-  .page-hero {
-    background:
-      radial-gradient(ellipse 70% 60% at 50% -20%, rgba(22, 163, 74, 0.12), transparent),
-      linear-gradient(180deg, #fff, var(--slate-50));
-    padding: 3.5rem 0 2.5rem;
-    border-bottom: 1px solid var(--slate-200);
-    text-align: center;
-  }
-
-  .page-hero h1 {
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 0.75rem 0;
-  }
-
-  .page-hero .section-sub {
-    margin: 0 auto;
-  }
-
-  .section {
-    padding: 3rem 0 4rem;
-  }
-
-  .narrow {
-    max-width: 800px;
-  }
-
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .faq-list details {
-    background: #fff;
-    border: 1px solid var(--slate-200);
-    border-radius: 12px;
-    padding: 1.1rem 1.35rem;
-    transition: border-color 0.2s;
-  }
-
-  .faq-list details[open] {
-    border-color: var(--green-600);
-  }
-
-  .faq-list summary {
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    list-style: none;
-    position: relative;
-    padding-right: 1.75rem;
-  }
-
-  .faq-list summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-list summary::after {
-    content: "+";
-    position: absolute;
-    right: 0;
-    top: 0;
-    font-weight: 800;
-    font-size: 1.2rem;
-    color: var(--green-600);
-  }
-
-  .faq-list details[open] summary::after {
-    content: "−";
-  }
-
-  .faq-list p {
-    margin-top: 0.75rem;
-    color: var(--slate-600);
-    font-size: 0.95rem;
-  }
-
-  .after-hours {
-    margin-top: 3rem;
-  }
-
-  .after-hours h2 {
-    font-size: 1.3rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-  }
-
-  .after-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-
-  .after-card {
-    background: #fff;
-    border: 1px solid var(--slate-200);
-    border-radius: 12px;
-    padding: 1.25rem;
-    text-align: center;
-  }
-
-  .after-card strong {
-    display: block;
-    font-size: 1rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .after-card p {
-    font-size: 0.85rem;
-    color: var(--slate-500);
-    margin-bottom: 0.75rem;
-  }
-
-  .after-card a {
-    display: inline-block;
-    background: var(--green-50);
-    border: 1px solid var(--green-100);
-    color: var(--green-800);
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    text-decoration: none;
-  }
-
-  .after-card.emergency {
-    border-color: #fecaca;
-    background: #fef2f2;
-  }
-
-  .after-card.emergency a {
-    background: #fee2e2;
-    border-color: #fecaca;
-    color: #991b1b;
-  }
-
-  .cta-box {
-    margin-top: 3rem;
-    background: linear-gradient(135deg, var(--green-600), var(--green-800));
-    border-radius: var(--radius);
-    padding: 2.5rem;
-    text-align: center;
-    color: #fff;
-  }
-
-  .cta-box h2 {
-    font-size: 1.4rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
-  }
-
-  .cta-box p {
-    opacity: 0.9;
-    margin-bottom: 1.5rem;
-  }
-
-  .cta-box .btn {
-    background: #fff;
-    color: var(--green-800);
-  }
-
-  .cta-box .btn:hover {
-    background: var(--green-50);
-  }
-</style>

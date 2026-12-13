@@ -3,35 +3,35 @@ import Layout from "../layouts/Layout.astro";
 import { pharmacies } from "../data/pharmacies";
 
 const allServices = [
-  { name: "Flu &amp; Vaccination", detail: "Seasonal flu shots and other vaccinations. Ask in-store for availability." },
-  { name: "Shingles Vaccination", detail: "Protective vaccinations available — contact your nearest pharmacy." },
-  { name: "Whooping Cough (Boostrix)", detail: "Boostrix vaccination, plus Meningococcal vaccination at Summerhill." },
-  { name: "Meningococcal Vaccination", detail: "Available at Summerhill Pharmacy. Call ahead to confirm." },
-  { name: "Minor Ailments Service", detail: "Professional assessment and advice for minor illnesses, including UTIs." },
-  { name: "UTI (Urinary Tract Infection)", detail: "Urgent minor ailment assessment and treatment where appropriate." },
-  { name: "Virtual Doctor Consult", detail: "Speak with a doctor online for eligible health concerns." },
-  { name: "Blood Pressure Checks", detail: "Free blood pressure checks available at all pharmacies." },
-  { name: "Sachet Rolls", detail: "Medicine sorting into sachet rolls for easier daily management." },
-  { name: "Blister Packs", detail: "Blister packing services for your regular medications." },
-  { name: "Vit B12 Injection", detail: "Vitamin B12 injections available — ask our team." },
-  { name: "Emergency Contraceptive Pill (ECP)", detail: "Emergency contraceptive pill available. Ask in-store." },
-  { name: "Pharmacist Only Medicines", detail: "A range of pharmacist-only medicines available with professional advice." },
-  { name: "Smoking Cessation", detail: "Support and products to help you quit smoking." },
-  { name: "Erectile Dysfunction", detail: "Discreet assessment and treatment options for ED." },
-  { name: "Maviret (Hepatitis C)", detail: "Maviret (hepatitis C) treatment available — consult our pharmacists." },
-  { name: "Warfarin Testing", detail: "Warfarin monitoring available at Gimbletts Pharmacy, Foxton." },
-  { name: "Passport Photos", detail: "Quick passport photo service — available at Grant Irvine and Gimbletts." },
-  { name: "Ear Piercing", detail: "Professional ear piercing services. Ask in-store for details." },
-  { name: "Opioid Substitution", detail: "Opioid substitution treatment support and supplies." },
-  { name: "Needle Exchange", detail: "Needle exchange programme available at select pharmacies." },
-  { name: "Sharps Bin Service", detail: "Safe disposal of sharps through our sharps bin service." },
-  { name: "Shannon Depot Delivery", detail: "Local delivery service for the Shannon area via Gimbletts Pharmacy." },
+  { name: "Flu & Vaccination", detail: "Seasonal flu shots and other vaccinations. Ask in-store for availability.", category: "vaccinations" },
+  { name: "Shingles Vaccination", detail: "Protective vaccinations available — contact your nearest pharmacy.", category: "vaccinations" },
+  { name: "Whooping Cough (Boostrix)", detail: "Boostrix vaccination, plus Meningococcal vaccination at Summerhill.", category: "vaccinations" },
+  { name: "Meningococcal Vaccination", detail: "Available at Summerhill Pharmacy. Call ahead to confirm.", category: "vaccinations" },
+  { name: "Minor Ailments Service", detail: "Professional assessment and advice for minor illnesses, including UTIs.", category: "services" },
+  { name: "UTI (Urinary Tract Infection)", detail: "Urgent minor ailment assessment and treatment where appropriate.", category: "services" },
+  { name: "Virtual Doctor Consult", detail: "Speak with a doctor online for eligible health concerns.", category: "services" },
+  { name: "Blood Pressure Checks", detail: "Free blood pressure checks available at all pharmacies.", category: "services" },
+  { name: "Sachet Rolls", detail: "Medicine sorting into sachet rolls for easier daily management.", category: "services" },
+  { name: "Blister Packs", detail: "Blister packing services for your regular medications.", category: "services" },
+  { name: "Vit B12 Injection", detail: "Vitamin B12 injections available — ask our team.", category: "injections" },
+  { name: "Emergency Contraceptive Pill (ECP)", detail: "Emergency contraceptive pill available. Ask in-store.", category: "services" },
+  { name: "Pharmacist Only Medicines", detail: "A range of pharmacist-only medicines available with professional advice.", category: "services" },
+  { name: "Smoking Cessation", detail: "Support and products to help you quit smoking.", category: "services" },
+  { name: "Erectile Dysfunction", detail: "Discreet assessment and treatment options for ED.", category: "services" },
+  { name: "Maviret (Hepatitis C)", detail: "Maviret (hepatitis C) treatment available — consult our pharmacists.", category: "services" },
+  { name: "Warfarin Testing", detail: "Warfarin monitoring available at Gimbletts Pharmacy, Foxton.", category: "services" },
+  { name: "Passport Photos", detail: "Quick passport photo service — available at Grant Irvine and Gimbletts.", category: "services" },
+  { name: "Ear Piercing", detail: "Professional ear piercing services. Ask in-store for details.", category: "services" },
+  { name: "Opioid Substitution", detail: "Opioid substitution treatment support and supplies.", category: "services" },
+  { name: "Needle Exchange", detail: "Needle exchange programme available at select pharmacies.", category: "services" },
+  { name: "Sharps Bin Service", detail: "Safe disposal of sharps through our sharps bin service.", category: "services" },
+  { name: "Shannon Depot Delivery", detail: "Local delivery service for the Shannon area via Gimbletts Pharmacy.", category: "delivery" },
 ];
 ---
 
 <Layout
   title="Services — Palmy Chemist"
-  description="Comprehensive pharmacy services: vaccinations, minor ailments, repeat prescriptions, sachet rolls, and more across Palmerston North &amp; Foxton."
+  description="Comprehensive pharmacy services: vaccinations, minor ailments, repeat prescriptions, sachet rolls, and more across Palmerston North & Foxton."
 >
   <section class="page-hero">
     <div class="container">
@@ -41,21 +41,34 @@ const allServices = [
         Comprehensive care for you and your whānau. Walk-ins are welcome, though scheduled
         appointments take priority.
       </p>
+      
+      <div class="search-box" style="margin-top: 2rem;">
+        <input
+          type="search"
+          id="service-search"
+          placeholder="Search services… (e.g. vaccination, ECP, sachet)"
+          autocomplete="off"
+          style="width: 100%; max-width: 500px; padding: 0.8rem 1.2rem; font-size: 0.95rem; border: 1.5px solid var(--line); border-radius: 999px; font-family: var(--font-body);"
+        />
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="services-grid">
+      <div class="services-grid" id="services-container">
         {
           allServices.map((s) => (
-            <div class="service-card">
+            <div class="service-card" data-category={s.category} data-name={s.name.toLowerCase()}>
               <h2>{s.name}</h2>
               <p>{s.detail}</p>
             </div>
           ))
         }
       </div>
+      <p id="no-results" class="no-results" style="display: none; text-align: center; padding: 2rem; color: var(--ink-faint);">
+        No services match your search. Try a different term.
+      </p>
     </div>
   </section>
 
@@ -68,7 +81,7 @@ const allServices = [
       </p>
       <div class="core-services">
         {[
-          "Flu &amp; Vaccination",
+          "Flu & Vaccination",
           "Minor Ailments Service",
           "UTI Assessment",
           "Blood Pressure Checks",
@@ -82,7 +95,7 @@ const allServices = [
           "Sharps Bin Service",
           "Opioid Substitution",
         ].map((s) => (
-          <span class="core-chip">{s}</span>
+          <span class="chip chip-lg">{s}</span>
         ))}
       </div>
     </div>
@@ -121,47 +134,19 @@ const allServices = [
   </section>
 
   <section class="section section-alt">
-    <div class="container center-cta">
-      <h2 class="section-title">Ready to visit?</h2>
-      <p class="section-sub" style="margin: 0 auto 1.5rem;">
-        Choose your local pharmacy to view opening hours, book online, or get directions.
-      </p>
-      <a href="/pharmacies/" class="btn btn-primary">Browse Our Pharmacies</a>
+    <div class="container">
+      <div class="cta-band">
+        <h2>Ready to visit?</h2>
+        <p>
+          Choose your local pharmacy to view opening hours, book online, or get directions.
+        </p>
+        <a href="/pharmacies/" class="btn">Browse Our Pharmacies</a>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .page-hero {
-    background:
-      radial-gradient(ellipse 70% 60% at 50% -20%, rgba(22, 163, 74, 0.12), transparent),
-      linear-gradient(180deg, #fff, var(--slate-50));
-    padding: 3.5rem 0 2.5rem;
-    border-bottom: 1px solid var(--slate-200);
-    text-align: center;
-  }
-
-  .page-hero h1 {
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 0.75rem 0;
-  }
-
-  .page-hero .section-sub {
-    margin: 0 auto;
-  }
-
-  .section {
-    padding: 3.5rem 0;
-  }
-
-  .section-alt {
-    background: #fff;
-    border-top: 1px solid var(--slate-200);
-    border-bottom: 1px solid var(--slate-200);
-  }
-
   .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -169,27 +154,31 @@ const allServices = [
   }
 
   .service-card {
-    background: #fff;
-    border: 1px solid var(--slate-200);
+    background: var(--card);
+    border: 1px solid var(--line-soft);
     border-radius: 12px;
     padding: 1.25rem;
     transition: border-color 0.2s;
   }
 
   .service-card:hover {
-    border-color: var(--green-600);
+    border-color: var(--pine-600);
   }
 
   .service-card h2 {
     font-size: 1rem;
     font-weight: 700;
     margin-bottom: 0.35rem;
-    color: var(--green-800);
+    color: var(--pine-800);
   }
 
   .service-card p {
     font-size: 0.88rem;
-    color: var(--slate-600);
+    color: var(--ink-soft);
+  }
+
+  .no-results {
+    font-style: italic;
   }
 
   .core-services {
@@ -200,16 +189,6 @@ const allServices = [
     margin-top: 1.75rem;
   }
 
-  .core-chip {
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: var(--green-50);
-    border: 1px solid var(--green-100);
-    color: var(--green-800);
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-  }
-
   .order-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -218,8 +197,8 @@ const allServices = [
   }
 
   .order-card {
-    background: #fff;
-    border: 1px solid var(--slate-200);
+    background: var(--card);
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     padding: 1.5rem;
     text-align: center;
@@ -240,10 +219,10 @@ const allServices = [
 
   .order-btn {
     display: block;
-    background: var(--green-50);
-    border: 1px solid var(--green-100);
-    color: var(--green-800);
-    font-weight: 700;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    color: var(--ink-soft);
+    font-weight: 600;
     font-size: 0.9rem;
     padding: 0.65rem;
     border-radius: 9px;
@@ -252,7 +231,9 @@ const allServices = [
   }
 
   .order-btn:hover {
-    background: var(--green-100);
+    background: var(--tint-50);
+    border-color: var(--pine-600);
+    color: var(--pine-800);
   }
 
   .order-phone {
@@ -260,11 +241,34 @@ const allServices = [
   }
 
   .order-phone a {
-    color: var(--green-700);
+    color: var(--pine-700);
     text-decoration: none;
   }
-
-  .center-cta {
-    text-align: center;
-  }
 </style>
+
+<script>
+  // Client-side search filtering
+  const searchInput = document.getElementById("service-search") as HTMLInputElement;
+  const container = document.getElementById("services-container") as HTMLElement;
+  const noResults = document.getElementById("no-results") as HTMLElement;
+  const cards = container.querySelectorAll(".service-card");
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const name = card.getAttribute("data-name") || "";
+      const text = card.textContent?.toLowerCase() || "";
+      
+      if (query === "" || name.includes(query) || text.includes(query)) {
+        (card as HTMLElement).style.display = "block";
+        visibleCount++;
+      } else {
+        (card as HTMLElement).style.display = "none";
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+  });
+</script>

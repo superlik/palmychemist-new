@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { pharmacies } from "../data/pharmacies";
+import { isCurrentlyOpen, getNextOpening } from "../utils/hours";
 ---
 
 <Layout
   title="Our Pharmacies — Palmy Chemist"
-  description="Four independent pharmacies serving Palmerston North &amp; Foxton. View hours, services, and book online."
+  description="Four independent pharmacies serving Palmerston North & Foxton. View hours, services, and book online."
 >
   <section class="page-hero">
     <div class="container">
@@ -22,225 +23,77 @@ import { pharmacies } from "../data/pharmacies";
     <div class="container">
       <div class="pharmacy-grid">
         {
-          pharmacies.map((ph) => (
-            <article class="pharmacy-card" id={ph.slug}>
-              <div class="card-top">
-                <span class="card-icon" aria-hidden="true">✚</span>
-                <div>
-                  <h2>{ph.name}</h2>
-                  <p class="card-town">{ph.town}</p>
-                </div>
-              </div>
-              <p class="card-tagline">{ph.tagline}</p>
-              <dl>
-                <dt>📍 Address</dt>
-                <dd><a href={ph.mapsUrl} rel="noopener">{ph.address}</a></dd>
-                <dt>📞 Phone</dt>
-                <dd><a href={ph.phoneHref}>{ph.phone}</a></dd>
-              </dl>
-              <div class="hours-box">
-                {
-                  ph.hours.map((h) => (
-                    <div class="hours-row">
-                      <span>{h.days}</span>
-                      <strong>{h.times}</strong>
+          pharmacies.map((ph) => {
+            const open = isCurrentlyOpen(ph);
+            const statusText = open ? "Open now" : "Closed";
+            const statusDetail = open ? "" : getNextOpening(ph);
+            
+            return (
+              <article class="pharmacy-card" id={ph.slug}>
+                <div class="card-top">
+                  <div class="card-identity">
+                    <span class="card-icon" aria-hidden="true">✚</span>
+                    <div>
+                      <h2>{ph.name}</h2>
+                      <p class="card-town">{ph.town}</p>
                     </div>
-                  ))
-                }
-              </div>
-              <div class="card-services">
-                {
-                  ph.featuredServices.map((s) => <span class="chip">{s}</span>).slice(0, 5)
-                }
-              </div>
-              <div class="card-actions">
-                {ph.bookingUrl && (
-                  <a href={ph.bookingUrl} class="btn btn-primary btn-sm" rel="noopener">
-                    Book Appointment
+                  </div>
+                  <div class={`status ${open ? "is-open" : ""}`}>
+                    <span class="status-dot"></span>
+                    <span>
+                      {statusText}
+                      {statusDetail && <>{statusDetail}</>}
+                    </span>
+                  </div>
+                </div>
+                
+                <p class="card-tagline">{ph.tagline}</p>
+                
+                <dl class="card-details">
+                  <dt>📍 Address</dt>
+                  <dd><a href={ph.mapsUrl} rel="noopener">{ph.address}</a></dd>
+                  <dt>📞 Phone</dt>
+                  <dd><a href={ph.phoneHref}>{ph.phone}</a></dd>
+                </dl>
+                
+                <div class="hours-box">
+                  {
+                    ph.hours.map((h) => (
+                      <div class="hours-row">
+                        <span>{h.days}</span>
+                        <strong>{h.times}</strong>
+                      </div>
+                    ))
+                  }
+                  {ph.closedPublicHolidays && <p class="hours-note">Closed Public Holidays</p>}
+                </div>
+                
+                <div class="card-services">
+                  {ph.featuredServices.slice(0, 5).map((s) => (
+                    <span class="chip">{s}</span>
+                  ))}
+                </div>
+                
+                <div class="card-actions">
+                  {ph.bookingUrl && (
+                    <a href={ph.bookingUrl} class="btn btn-primary btn-sm" rel="noopener">
+                      Book Appointment
+                    </a>
+                  )}
+                  <a href={`/pharmacies/${ph.slug}/`} class="btn btn-outline btn-sm">
+                    View Services &amp; Info →
                   </a>
-                )}
-                <a href={`/pharmacies/${ph.slug}/`} class="btn btn-outline btn-sm">
-                  View Services &amp; Info
-                </a>
-              </div>
-            </article>
-          ))
+                </div>
+              </article>
+            );
+          })
         }
       </div>
-      <p class="map-cta">
-        <a href="https://www.google.com/maps/search/pharmacy+Palmerston+North" rel="noopener">
+      <p class="center" style="margin-top: 2.5rem;">
+        <a href="https://www.google.com/maps/search/pharmacy+Palmerston+North" rel="noopener" style="font-weight: 700;">
           View all pharmacies on Google Maps →
         </a>
       </p>
     </div>
   </section>
 </Layout>
-
-<style>
-  .page-hero {
-    background:
-      radial-gradient(ellipse 70% 60% at 50% -20%, rgba(22, 163, 74, 0.12), transparent),
-      linear-gradient(180deg, #fff, var(--slate-50));
-    padding: 3.5rem 0 2.5rem;
-    border-bottom: 1px solid var(--slate-200);
-    text-align: center;
-  }
-
-  .page-hero h1 {
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 0.75rem 0;
-  }
-
-  .page-hero .section-sub {
-    margin: 0 auto;
-  }
-
-  .section {
-    padding: 3rem 0 4rem;
-  }
-
-  .pharmacy-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .pharmacy-card {
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border: 1px solid var(--slate-200);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.2s, border-color 0.2s;
-  }
-
-  .pharmacy-card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--green-600);
-  }
-
-  .card-top {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .card-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    background: linear-gradient(135deg, var(--green-600), var(--green-800));
-    color: #fff;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
-
-  .pharmacy-card h2 {
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  .card-town {
-    font-size: 0.82rem;
-    color: var(--slate-500);
-    font-weight: 600;
-  }
-
-  .card-tagline {
-    font-size: 0.92rem;
-    color: var(--slate-600);
-    margin-bottom: 1rem;
-  }
-
-  dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.3rem 0.7rem;
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-  }
-
-  dt {
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  dd {
-    color: var(--slate-600);
-  }
-
-  dd a {
-    color: var(--green-700);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  dd a:hover {
-    text-decoration: underline;
-  }
-
-  .hours-box {
-    background: var(--slate-50);
-    border: 1px solid var(--slate-200);
-    border-radius: 10px;
-    padding: 0.85rem 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .hours-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.88rem;
-    padding: 0.15rem 0;
-    color: var(--slate-700);
-  }
-
-  .card-services {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .chip {
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--green-50);
-    border: 1px solid var(--green-100);
-    color: var(--green-800);
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-  }
-
-  .card-actions {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .btn-sm {
-    padding: 0.6rem 1.1rem;
-    font-size: 0.88rem;
-  }
-
-  .map-cta {
-    text-align: center;
-    margin-top: 2.5rem;
-    font-weight: 700;
-  }
-
-  .map-cta a {
-    color: var(--green-700);
-  }
-</style>

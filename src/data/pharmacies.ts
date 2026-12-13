@@ -1,3 +1,8 @@
+export interface DayHours {
+  days: string;
+  times: string;
+}
+
 export interface Pharmacy {
   slug: string;
   name: string;
@@ -10,11 +15,12 @@ export interface Pharmacy {
   phoneHref: string;
   whatsapp: string;
   email: string;
-  hours: { days: string; times: string }[];
+  hours: DayHours[];
   closedPublicHolidays: boolean;
   featuredServices: string[];
   allServices: string[];
   mapsUrl: string;
+  embedUrl: string;
   healthpointUrl: string;
   facebookUrl: string;
   reviewUrl: string;
@@ -22,6 +28,7 @@ export interface Pharmacy {
   bookingUrl?: string;
   chargePharmacist: string;
   note?: string;
+  openingTimes: { start: number; end: number }[];
 }
 
 export const pharmacies: Pharmacy[] = [
@@ -31,7 +38,7 @@ export const pharmacies: Pharmacy[] = [
     shortName: "Grant Irvine",
     tagline: "Expert healthcare in the heart of Palmerston North.",
     description:
-      "Providing expert healthcare in Palmerston North. Visit us for flu &amp; vaccination services, fast repeat prescriptions, and Chinese speaking assistance. Walk-ins are welcome, though scheduled appointments take priority.",
+      "Providing expert healthcare in Palmerston North. Visit us for flu & vaccination services, fast repeat prescriptions, and Chinese speaking assistance. Walk-ins are welcome, though scheduled appointments take priority.",
     address: "552 Main Street, Palmerston North",
     town: "Palmerston North",
     phone: "06 357 8782",
@@ -73,6 +80,8 @@ export const pharmacies: Pharmacy[] = [
     ],
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Grant+Irvine+Pharmacy+552+Main+Street+Palmerston+North",
+    embedUrl:
+      "https://www.google.com/maps/embed/v1/place?q=Grant+Irvine+Pharmacy+552+Main+Street+Palmerston+North",
     healthpointUrl: "https://www.healthpoint.co.nz/pharmacy/pharmacy/grant-irvine-pharmacy/",
     facebookUrl: "https://www.facebook.com/share/1DEFBus4we/",
     reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJs0dPNeGyQW0RhFiLxNo5c94",
@@ -81,6 +90,7 @@ export const pharmacies: Pharmacy[] = [
     bookingUrl: "https://calendar.app.google/efrwZJdWs12bxkif8?ctz=Pacific/Auckland",
     chargePharmacist: "John",
     note: "中文服务 (Chinese Assistance) available",
+    openingTimes: [{ start: 9, end: 17 }],
   },
   {
     slug: "pioneer",
@@ -122,6 +132,8 @@ export const pharmacies: Pharmacy[] = [
     ],
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Pioneer+Pharmacy+746+Pioneer+Highway+Palmerston+North",
+    embedUrl:
+      "https://www.google.com/maps/embed/v1/place?q=Pioneer+Pharmacy+746+Pioneer+Highway+Palmerston+North",
     healthpointUrl:
       "https://www.healthpoint.co.nz/pharmacy/pharmacy/vautier-pharmacy-pioneer-village/",
     facebookUrl: "https://www.facebook.com/palmychemist.pioneer",
@@ -130,6 +142,7 @@ export const pharmacies: Pharmacy[] = [
       "https://docs.google.com/forms/d/e/1FAIpQLSds3nR0LudWClVJvBtFktymxwA6rbwSp6Ec6ZLpXuvjUZH5bA/viewform",
     bookingUrl: "https://calendar.app.google/hBrL6ufEqKyv8GYq8?ctz=Pacific/Auckland",
     chargePharmacist: "Chi",
+    openingTimes: [{ start: 8.5, end: 17 }],
   },
   {
     slug: "summerhill",
@@ -175,6 +188,8 @@ export const pharmacies: Pharmacy[] = [
     ],
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Summerhill+Pharmacy+198+Ruapehu+Drive+Palmerston+North",
+    embedUrl:
+      "https://www.google.com/maps/embed/v1/place?q=Summerhill+Pharmacy+198+Ruapehu+Drive+Palmerston+North",
     healthpointUrl:
       "https://www.healthpoint.co.nz/pharmacy/pharmacy/vautier-pharmacy-summerhill-village/",
     facebookUrl: "https://www.facebook.com/palmychemist.summerhill",
@@ -183,6 +198,7 @@ export const pharmacies: Pharmacy[] = [
       "https://docs.google.com/forms/d/e/1FAIpQLSf5VyBqmPjj5UH4S9yD7_PYkekH655xzc0EwfoJrc9TcgFvqQ/viewform",
     bookingUrl: "https://www.picktime.com/d540903b-fbfa-4968-9c4b-691f971dd28a",
     chargePharmacist: "Mohamed",
+    openingTimes: [{ start: 9, end: 18 }],
   },
   {
     slug: "gimbletts",
@@ -235,6 +251,8 @@ export const pharmacies: Pharmacy[] = [
     ],
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Gimbletts+Pharmacy+70+Main+Street+Foxton",
+    embedUrl:
+      "https://www.google.com/maps/embed/v1/place?q=Gimbletts+Pharmacy+70+Main+Street+Foxton",
     healthpointUrl:
       "https://www.healthpoint.co.nz/pharmacy/pharmacy/gimbletts-pharmacy/",
     facebookUrl: "https://www.facebook.com/share/14c9zAR6dHc/",
@@ -243,6 +261,7 @@ export const pharmacies: Pharmacy[] = [
       "https://docs.google.com/forms/d/e/1FAIpQLSeK4_LaGYYeLMPz4EhZCbAVJs5VbmNwesGAZX0RO1U5HMeQzQ/viewform",
     bookingUrl: "https://calendar.app.google/BSyGvrMGChojuzdL8?ctz=Pacific/Auckland",
     chargePharmacist: "Philip",
+    openingTimes: [{ start: 8.583333333333334, end: 17.25 }],
   },
 ];
 
