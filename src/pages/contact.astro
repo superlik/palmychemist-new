@@ -1,27 +1,238 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { pharmacies } from "../data/pharmacies";
 ---
-<Layout title="Contact" description="Contact new.palmychemist.nz">
-  <article class="max-w-xl mx-auto">
-    <h1 class="text-3xl font-bold mb-6">Contact</h1>
-    <p class="mb-6" style="color: var(--color-muted);">
-      This is a demo scaffold. Replace this page with a real contact form using Cloudflare Pages Functions or a service like Formspree.
-    </p>
-    <form class="space-y-4" style="background: white; padding: 2rem; border-radius: 1rem; border: 1px solid #e5e7eb;">
-      <div>
-        <label class="block font-medium mb-1" for="name">Name</label>
-        <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+
+<Layout
+  title="Contact — Palmy Chemist"
+  description="Contact our pharmacies in Palmerston North &amp; Foxton. Call, SMS, WhatsApp, or order repeats online."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">✚ Get in Touch</span>
+      <h1>Contact &amp; Orders</h1>
+      <p class="section-sub">
+        Reach your local pharmacy by phone, SMS, WhatsApp, or order your repeat prescriptions
+        online.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        {
+          pharmacies.map((ph) => (
+            <article class="contact-card">
+              <h2>{ph.name}</h2>
+              <p class="contact-address">
+                <a href={ph.mapsUrl} rel="noopener">{ph.address}</a>
+              </p>
+              <div class="contact-links">
+                <a href={ph.phoneHref} class="contact-link">
+                  <span class="link-icon">📞</span>
+                  {ph.phone}
+                </a>
+                <a
+                  href={`sms:${ph.phoneHref.replace(/^tel:/, "").replace(/\s/g, "")}?body=I%20would%20like%20to%20order%20repeats%20for:%0AName:%20%0AAddress:%20`}
+                  class="contact-link"
+                >
+                  <span class="link-icon">📱</span>
+                  SMS
+                </a>
+                <a href={ph.whatsapp} class="contact-link" rel="noopener">
+                  <span class="link-icon">💬</span>
+                  WhatsApp
+                </a>
+                <a href={ph.repeatOrderForm} class="contact-link" rel="noopener">
+                  <span class="link-icon">📝</span>
+                  Order Repeats Online
+                </a>
+              </div>
+              {ph.bookingUrl && (
+                <a href={ph.bookingUrl} class="btn btn-primary btn-block" rel="noopener">
+                  Book Appointment
+                </a>
+              )}
+            </article>
+          ))
+        }
       </div>
-      <div>
-        <label class="block font-medium mb-1" for="email">Email</label>
-        <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">After Hours &amp; Emergencies</h2>
+      <div class="emergency-grid">
+        <div class="emergency-card">
+          <strong>City Health</strong>
+          <p>Open to 7pm, weekends 10am–5pm</p>
+          <a href="tel:063567123">06 356 7123</a>
+        </div>
+        <div class="emergency-card">
+          <strong>Healthline 24/7</strong>
+          <p>Free health advice, any time</p>
+          <a href="tel:0800611116">0800 611 116</a>
+        </div>
+        <div class="emergency-card emergency">
+          <strong>Emergency</strong>
+          <p>Life-threatening emergencies</p>
+          <a href="tel:111">111</a>
+        </div>
       </div>
-      <div>
-        <label class="block font-medium mb-1" for="message">Message</label>
-        <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
-      </div>
-      <button type="submit" class="btn w-full">Send Message</button>
-      <p class="text-xs text-center" style="color: var(--color-muted);">Demo only — no backend connected yet.</p>
-    </form>
-  </article>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .page-hero {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% -20%, rgba(22, 163, 74, 0.12), transparent),
+      linear-gradient(180deg, #fff, var(--slate-50));
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--slate-200);
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0;
+  }
+
+  .page-hero .section-sub {
+    margin: 0 auto;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .section-alt {
+    background: #fff;
+    border-top: 1px solid var(--slate-200);
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .contact-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-card h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+
+  .contact-address {
+    font-size: 0.9rem;
+    color: var(--slate-500);
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-address a {
+    color: var(--green-700);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    color: var(--slate-700);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--green-600);
+    background: var(--green-50);
+  }
+
+  .link-icon {
+    font-size: 1rem;
+  }
+
+  .btn-block {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .emergency-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .emergency-card strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .emergency-card p {
+    font-size: 0.85rem;
+    color: var(--slate-500);
+    margin-bottom: 0.85rem;
+  }
+
+  .emergency-card a {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    color: var(--green-800);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  .emergency-card.emergency {
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+
+  .emergency-card.emergency a {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+</style>

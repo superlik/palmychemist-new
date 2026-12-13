@@ -1,42 +1,489 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { pharmacies } from "../data/pharmacies";
+
+const servicesOverview = [
+  { icon: "💉", title: "Vaccinations", text: "Flu, Shingles, Whooping Cough, Meningococcal &amp; more — walk-ins welcome." },
+  { icon: "📋", title: "Repeat Prescriptions", text: "Order your repeats online, by SMS, or WhatsApp — fast and easy." },
+  { icon: "🩺", title: "Minor Ailments Service", text: "UTIs, blood pressure checks, minor illness advice from qualified pharmacists." },
+  { icon: "📦", title: "Sachet Rolls &amp; Blister Packs", text: "Medication management made simple, with free delivery in Palmerston North." },
+  { icon: "🗣️", title: "中文服务", text: "Chinese-speaking assistance available to help you get the care you need." },
+  { icon: "🚚", title: "Free Delivery*", text: "Free delivery for Palmerston North orders. Terms and conditions apply." },
+];
 ---
-<Layout title="new.palmychemist.nz" description="Fresh start for Palmy Chemist's new site">
-  <div class="text-center mb-12">
-    <h1 class="text-4xl md:text-6xl font-bold mb-4" style="color: var(--color-text);">
-      Welcome to <span style="color: var(--color-primary);">new.palmychemist.nz</span>
-    </h1>
-    <p class="text-xl md:text-2xl mb-8" style="color: var(--color-muted); max-width: 700px; margin: 0 auto;">
-      A fresh, fast, and free static site built with <strong>Astro</strong> and deployed on <strong>Cloudflare Pages</strong>.
-    </p>
-    <a href="/about" class="btn">Learn More</a>
-  </div>
 
-  <div class="grid grid-3">
-    <article class="card">
-      <h2 class="text-xl font-bold mb-2">⚡ Zero-JS by Default</h2>
-      <p style="color: var(--color-muted);">Astro ships HTML first. JavaScript loads only when you need it — faster loads, better SEO.</p>
-    </article>
-    <article class="card">
-      <h2 class="text-xl font-bold mb-2">🌍 Edge Deployment</h2>
-      <p style="color: var(--color-muted);">Cloudflare Pages runs on 300+ edge locations worldwide. Free tier includes unlimited requests & bandwidth.</p>
-    </article>
-    <article class="card">
-      <h2 class="text-xl font-bold mb-2">🔒 Free SSL & DDoS</h2>
-      <p style="color: var(--color-muted);">Automatic HTTPS, WAF, and DDoS protection included on Cloudflare's free plan.</p>
-    </article>
-  </div>
+<Layout
+  title="Palmy Chemist — Independent Pharmacy Network | Palmerston North &amp; Foxton"
+  description="Independent local chemists serving Palmerston North &amp; Foxton. Vaccinations, repeat prescriptions, minor ailments, sachet rolls and more at four trusted pharmacies."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="badge">✚ Independent Local Chemists &amp; Vaccinations</span>
+        <h1>
+          Your local pharmacy, <span class="gradient-text">ready when you are</span>
+        </h1>
+        <p class="hero-sub">
+          Faster access to professional care with reduced wait times. We simplify how you manage
+          repeat prescriptions and bookings across four trusted pharmacies in
+          Palmerston North &amp; Foxton.
+        </p>
+        <div class="hero-cta">
+          <a href="/pharmacies/" class="btn btn-primary">View Our Pharmacies</a>
+          <a href="/services/" class="btn btn-outline">Browse Services</a>
+        </div>
+        <p class="hero-trust">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align: -2px;"><path d="M9 12l2 2 4-4" /><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" /></svg>
+          MoH Licensed &nbsp;·&nbsp; Pharmacy Council Regulated
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <section class="mt-16 text-center">
-    <h2 class="text-2xl font-bold mb-4">Ready to Build</h2>
-    <p class="mb-6" style="color: var(--color-muted); max-width: 600px; margin: 0 auto 1.5rem;">
-      This scaffold is ready to extend. Add pages in <code>src/pages/</code>, components in <code>src/components/</code>, and push to deploy.
-    </p>
-    <div class="flex flex-wrap justify-center gap-4 text-sm" style="color: var(--color-muted);">
-      <code>src/pages/index.astro</code>
-      <code>src/layouts/Layout.astro</code>
-      <code>astro.config.mjs</code>
-      <code>.github/workflows/pages.yml</code>
+  <!-- Pharmacies -->
+  <section class="section" id="pharmacies">
+    <div class="container">
+      <h2 class="section-title">Choose your local pharmacy</h2>
+      <p class="section-sub">
+        Four independent pharmacies serving Palmerston North and the Manawatū-Whanganui region.
+        Select a location to view services, hours, and book online.
+      </p>
+      <div class="pharmacy-grid">
+        {
+          pharmacies.map((ph) => (
+            <a href={`/pharmacies/${ph.slug}/`} class="pharmacy-card">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true">✚</span>
+                <h3>{ph.name}</h3>
+              </div>
+              <p class="card-tagline">{ph.tagline}</p>
+              <p class="card-address">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                {ph.address}
+              </p>
+              <p class="card-phone">{ph.phone}</p>
+              <div class="card-featured">
+                {ph.featuredServices.slice(0, 3).map((s) => (
+                  <span class="chip">{s}</span>
+                ))}
+              </div>
+              <span class="card-cta">View Services &amp; Info →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Services overview -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <h2 class="section-title">Our services include</h2>
+      <p class="section-sub">
+        Comprehensive pharmacy care for you and your whānau — walk-ins welcome, though scheduled
+        appointments take priority.
+      </p>
+      <div class="services-grid">
+        {
+          servicesOverview.map((s) => (
+            <div class="service-card">
+              <span class="service-icon" aria-hidden="true">{s.icon}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="delivery-note">
+        *Free delivery for Palmerston North orders (excludes Gimbletts Pharmacy). Terms and conditions
+        apply.
+      </p>
+      <div class="services-cta">
+        <a href="/services/" class="btn btn-primary">See All Services</a>
+        <a href="/contact/" class="btn btn-outline">Order Repeats Online</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ teaser -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <h2 class="section-title">Common questions</h2>
+      <p class="section-sub">
+        Quick answers about visiting us. For everything else, give your nearest pharmacy a call.
+      </p>
+      <div class="faq-list">
+        <details>
+          <summary>Can I get a flu or vaccination without an appointment?</summary>
+          <p>
+            Yes — our pharmacies offer walk-in vaccinations in Palmerston North and Foxton for flu
+            and. We also provide Shingles, Whooping Cough, and Vitamin B12 injections.
+          </p>
+        </details>
+        <details>
+          <summary>How can I transfer my prescriptions to your pharmacy?</summary>
+          <p>
+            Simply ask your GP to send your prescription to your preferred local pharmacy. You can
+            also order repeats directly via our SMS and WhatsApp links on this site.
+          </p>
+        </details>
+        <details>
+          <summary>How do I find a pharmacy open now?</summary>
+          <p>
+            For the most accurate real-time information, we recommend checking
+            <a href="https://www.google.com/maps/search/pharmacy+Palmerston+North">Google Maps</a>.
+            You can also view standard opening hours for any pharmacy on our
+            <a href="/pharmacies/">pharmacies page</a>.
+          </p>
+        </details>
+      </div>
+      <div class="faq-cta">
+        <a href="/faq/" class="btn btn-outline">Read the Full FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage -->
+  <section class="section section-alt" id="coverage">
+    <div class="container">
+      <h2 class="section-title">Proudly serving our community</h2>
+      <p class="section-sub">
+        Palmerston North suburbs including Terrace End, Roslyn, Highbury, Hokowhitu, Milson, Kelvin
+        Grove, Summerhill, Awapuni, Westbrook, Fitzherbert, Linton, Ashhurst, Bunnythorpe, and
+        Longburn — plus Foxton and the wider Manawatū-Whanganui region.
+      </p>
+      <div class="coverage-chips">
+        {[
+          "Ashhurst",
+          "Aokautere",
+          "Awapuni",
+          "Bunnythorpe",
+          "Cloverlea",
+          "Fitzherbert",
+          "Highbury",
+          "Hokowhitu",
+          "Kelvin Grove",
+          "Linton",
+          "Longburn",
+          "Milson",
+          "Papaioea",
+          "Roslyn",
+          "Summerhill",
+          "Takaro",
+          "Terrace End",
+          "Turitea",
+          "West End",
+          "Westbrook",
+          "Whakarongo",
+          "Foxton",
+          "Foxton Beach",
+          "Waitarere Beach",
+          "Shannon",
+          "Himatangi Beach",
+          "Rongotea",
+          "Sanson",
+          "Bulls",
+          "Feilding",
+        ].map((suburb) => (
+          <span class="coverage-chip">{suburb}</span>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(ellipse 80% 60% at 70% -10%, rgba(22, 163, 74, 0.12), transparent),
+      radial-gradient(ellipse 60% 50% at 10% 110%, rgba(22, 163, 74, 0.08), transparent),
+      linear-gradient(180deg, #fff 0%, var(--slate-50) 100%);
+    padding: 4.5rem 0 3.5rem;
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .hero-content {
+    max-width: 760px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 1rem 0;
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, var(--green-600), var(--green-800));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.12rem;
+    color: var(--slate-600);
+    max-width: 620px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-trust {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--green-700);
+  }
+
+  /* Sections */
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-alt {
+    background: #fff;
+    border-top: 1px solid var(--slate-200);
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .section .container > .section-title {
+    text-align: center;
+  }
+
+  .section .container > .section-sub {
+    text-align: center;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* Pharmacy cards */
+  .pharmacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .pharmacy-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .pharmacy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--green-600);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--green-100);
+    color: var(--green-700);
+    border-radius: 9px;
+    font-weight: 800;
+  }
+
+  .pharmacy-card h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .card-tagline {
+    font-size: 0.9rem;
+    color: var(--slate-600);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-address,
+  .card-phone {
+    font-size: 0.88rem;
+    color: var(--slate-500);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-phone {
+    font-weight: 700;
+    color: var(--green-700);
+  }
+
+  .card-featured {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.9rem 0 1.1rem;
+  }
+
+  .chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    color: var(--green-800);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .card-cta {
+    margin-top: auto;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--green-700);
+  }
+
+  /* Services grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .service-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--green-600);
+  }
+
+  .service-icon {
+    font-size: 1.75rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--slate-600);
+  }
+
+  .delivery-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--slate-500);
+    margin-top: 1.5rem;
+  }
+
+  .services-cta,
+  .faq-cta {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  /* FAQ */
+  .narrow {
+    max-width: 800px;
+  }
+
+  .faq-list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-list details {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-list summary {
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 1.5rem;
+  }
+
+  .faq-list summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    font-weight: 800;
+    color: var(--green-600);
+  }
+
+  .faq-list details[open] summary::after {
+    content: "−";
+  }
+
+  .faq-list p {
+    margin-top: 0.75rem;
+    color: var(--slate-600);
+    font-size: 0.95rem;
+  }
+
+  .faq-list a {
+    color: var(--green-700);
+  }
+
+  /* Coverage */
+  .coverage-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .coverage-chip {
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    color: var(--slate-700);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .coverage-chip:hover {
+    border-color: var(--green-600);
+    color: var(--green-700);
+  }
+</style>

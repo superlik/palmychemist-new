@@ -1,0 +1,270 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { pharmacies } from "../data/pharmacies";
+
+const allServices = [
+  { name: "Flu &amp; Vaccination", detail: "Seasonal flu shots and other vaccinations. Ask in-store for availability." },
+  { name: "Shingles Vaccination", detail: "Protective vaccinations available — contact your nearest pharmacy." },
+  { name: "Whooping Cough (Boostrix)", detail: "Boostrix vaccination, plus Meningococcal vaccination at Summerhill." },
+  { name: "Meningococcal Vaccination", detail: "Available at Summerhill Pharmacy. Call ahead to confirm." },
+  { name: "Minor Ailments Service", detail: "Professional assessment and advice for minor illnesses, including UTIs." },
+  { name: "UTI (Urinary Tract Infection)", detail: "Urgent minor ailment assessment and treatment where appropriate." },
+  { name: "Virtual Doctor Consult", detail: "Speak with a doctor online for eligible health concerns." },
+  { name: "Blood Pressure Checks", detail: "Free blood pressure checks available at all pharmacies." },
+  { name: "Sachet Rolls", detail: "Medicine sorting into sachet rolls for easier daily management." },
+  { name: "Blister Packs", detail: "Blister packing services for your regular medications." },
+  { name: "Vit B12 Injection", detail: "Vitamin B12 injections available — ask our team." },
+  { name: "Emergency Contraceptive Pill (ECP)", detail: "Emergency contraceptive pill available. Ask in-store." },
+  { name: "Pharmacist Only Medicines", detail: "A range of pharmacist-only medicines available with professional advice." },
+  { name: "Smoking Cessation", detail: "Support and products to help you quit smoking." },
+  { name: "Erectile Dysfunction", detail: "Discreet assessment and treatment options for ED." },
+  { name: "Maviret (Hepatitis C)", detail: "Maviret (hepatitis C) treatment available — consult our pharmacists." },
+  { name: "Warfarin Testing", detail: "Warfarin monitoring available at Gimbletts Pharmacy, Foxton." },
+  { name: "Passport Photos", detail: "Quick passport photo service — available at Grant Irvine and Gimbletts." },
+  { name: "Ear Piercing", detail: "Professional ear piercing services. Ask in-store for details." },
+  { name: "Opioid Substitution", detail: "Opioid substitution treatment support and supplies." },
+  { name: "Needle Exchange", detail: "Needle exchange programme available at select pharmacies." },
+  { name: "Sharps Bin Service", detail: "Safe disposal of sharps through our sharps bin service." },
+  { name: "Shannon Depot Delivery", detail: "Local delivery service for the Shannon area via Gimbletts Pharmacy." },
+];
+---
+
+<Layout
+  title="Services — Palmy Chemist"
+  description="Comprehensive pharmacy services: vaccinations, minor ailments, repeat prescriptions, sachet rolls, and more across Palmerston North &amp; Foxton."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">✚ Our Services</span>
+      <h1>Pharmacy Services</h1>
+      <p class="section-sub">
+        Comprehensive care for you and your whānau. Walk-ins are welcome, though scheduled
+        appointments take priority.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">
+        {
+          allServices.map((s) => (
+            <div class="service-card">
+              <h2>{s.name}</h2>
+              <p>{s.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Available at every pharmacy</h2>
+      <p class="section-sub">
+        All four pharmacies offer these core services. Specialised services like Warfarin Testing and
+        the Shannon Depot Delivery are available at Gimbletts Pharmacy in Foxton.
+      </p>
+      <div class="core-services">
+        {[
+          "Flu &amp; Vaccination",
+          "Minor Ailments Service",
+          "UTI Assessment",
+          "Blood Pressure Checks",
+          "Sachet Rolls",
+          "Blister Packs",
+          "Vit B12 Injection",
+          "Emergency Contraceptive Pill",
+          "Pharmacist Only Medicines",
+          "Smoking Cessation",
+          "Erectile Dysfunction",
+          "Sharps Bin Service",
+          "Opioid Substitution",
+        ].map((s) => (
+          <span class="core-chip">{s}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Order your repeats online</h2>
+      <p class="section-sub">
+        Skip the queue — order your repeat prescriptions via our web form, SMS, or WhatsApp.
+      </p>
+      <div class="order-grid">
+        {
+          pharmacies.map((ph) => (
+            <div class="order-card">
+              <h3>{ph.name}</h3>
+              <div class="order-actions">
+                <a href={ph.repeatOrderForm} class="order-btn" rel="noopener">
+                  📝 Web Form
+                </a>
+                <a href={`sms:${ph.phoneHref.replace(/^tel:/, "").replace(/\s/g, "")}?body=I%20would%20like%20to%20order%20repeats%20for:%0AName:%20%0AAddress:%20`} class="order-btn">
+                  📱 SMS
+                </a>
+                <a href={ph.whatsapp} class="order-btn" rel="noopener">
+                  💬 WhatsApp
+                </a>
+              </div>
+              <p class="order-phone">
+                <a href={ph.phoneHref}>{ph.phone}</a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container center-cta">
+      <h2 class="section-title">Ready to visit?</h2>
+      <p class="section-sub" style="margin: 0 auto 1.5rem;">
+        Choose your local pharmacy to view opening hours, book online, or get directions.
+      </p>
+      <a href="/pharmacies/" class="btn btn-primary">Browse Our Pharmacies</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% -20%, rgba(22, 163, 74, 0.12), transparent),
+      linear-gradient(180deg, #fff, var(--slate-50));
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--slate-200);
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0;
+  }
+
+  .page-hero .section-sub {
+    margin: 0 auto;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .section-alt {
+    background: #fff;
+    border-top: 1px solid var(--slate-200);
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--green-600);
+  }
+
+  .service-card h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--green-800);
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--slate-600);
+  }
+
+  .core-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.75rem;
+  }
+
+  .core-chip {
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    color: var(--green-800);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+  }
+
+  .order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .order-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .order-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .order-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .order-btn {
+    display: block;
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    color: var(--green-800);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.65rem;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .order-btn:hover {
+    background: var(--green-100);
+  }
+
+  .order-phone {
+    font-weight: 700;
+  }
+
+  .order-phone a {
+    color: var(--green-700);
+    text-decoration: none;
+  }
+
+  .center-cta {
+    text-align: center;
+  }
+</style>
