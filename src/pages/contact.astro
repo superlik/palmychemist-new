@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact" description="Contact new.palmychemist.nz">
+  <article class="max-w-xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Contact</h1>
+    <p class="mb-6" style="color: var(--color-muted);">
+      This is a demo scaffold. Replace this page with a real contact form using Cloudflare Pages Functions or a service like Formspree.
+    </p>
+    <form class="space-y-4" style="background: white; padding: 2rem; border-radius: 1rem; border: 1px solid #e5e7eb;">
+      <div>
+        <label class="block font-medium mb-1" for="name">Name</label>
+        <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+      </div>
+      <div>
+        <label class="block font-medium mb-1" for="email">Email</label>
+        <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+      </div>
+      <div>
+        <label class="block font-medium mb-1" for="message">Message</label>
+        <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
+      </div>
+      <button type="submit" class="btn w-full">Send Message</button>
+      <p class="text-xs text-center" style="color: var(--color-muted);">Demo only — no backend connected yet.</p>
+    </form>
+  </article>
+</Layout>

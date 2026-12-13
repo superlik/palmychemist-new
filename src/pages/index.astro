@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="new.palmychemist.nz" description="Fresh start for Palmy Chemist's new site">
+  <div class="text-center mb-12">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4" style="color: var(--color-text);">
+      Welcome to <span style="color: var(--color-primary);">new.palmychemist.nz</span>
+    </h1>
+    <p class="text-xl md:text-2xl mb-8" style="color: var(--color-muted); max-width: 700px; margin: 0 auto;">
+      A fresh, fast, and free static site built with <strong>Astro</strong> and deployed on <strong>Cloudflare Pages</strong>.
+    </p>
+    <a href="/about" class="btn">Learn More</a>
+  </div>
+
+  <div class="grid grid-3">
+    <article class="card">
+      <h2 class="text-xl font-bold mb-2">⚡ Zero-JS by Default</h2>
+      <p style="color: var(--color-muted);">Astro ships HTML first. JavaScript loads only when you need it — faster loads, better SEO.</p>
+    </article>
+    <article class="card">
+      <h2 class="text-xl font-bold mb-2">🌍 Edge Deployment</h2>
+      <p style="color: var(--color-muted);">Cloudflare Pages runs on 300+ edge locations worldwide. Free tier includes unlimited requests & bandwidth.</p>
+    </article>
+    <article class="card">
+      <h2 class="text-xl font-bold mb-2">🔒 Free SSL & DDoS</h2>
+      <p style="color: var(--color-muted);">Automatic HTTPS, WAF, and DDoS protection included on Cloudflare's free plan.</p>
+    </article>
+  </div>
+
+  <section class="mt-16 text-center">
+    <h2 class="text-2xl font-bold mb-4">Ready to Build</h2>
+    <p class="mb-6" style="color: var(--color-muted); max-width: 600px; margin: 0 auto 1.5rem;">
+      This scaffold is ready to extend. Add pages in <code>src/pages/</code>, components in <code>src/components/</code>, and push to deploy.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 text-sm" style="color: var(--color-muted);">
+      <code>src/pages/index.astro</code>
+      <code>src/layouts/Layout.astro</code>
+      <code>astro.config.mjs</code>
+      <code>.github/workflows/pages.yml</code>
+    </div>
+  </section>
+</Layout>
